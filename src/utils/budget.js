@@ -79,13 +79,23 @@ export const schools = [
     { id: "is", short: "IS", name: "School of Interdisciplinary Studies" },
     { id: "bbs", short: "BBS", name: "School of Behavioral and Brain Sciences" },
     { id: "epps", short: "EPPS", name: "School of Economic, Political and Policy Sciences" },
-    { id: "aht", short: "AHT", name: "School of Arts, Humanities, and Technology" },
+    {
+        id: "aht",
+        short: "AHT",
+        name: "School of Arts, Humanities, and Technology",
+        formerNames: [
+            "School of Arts and Humanities",
+            "School of Arts, Technology, Emerging Communication",
+            "School of Arts, Technology, and Emerging Communication",
+        ],
+    },
 ];
 
 export function schoolRows(budget) {
     const { rows } = budget.salaries_doe_and_instructional_admin;
     return schools.map((school) => {
-        const matches = rows.filter((row) => row.label === school.name).map((row) => row.value);
+        const names = [school.name, ...(school.formerNames ?? [])];
+        const matches = rows.filter((row) => names.includes(row.label)).map((row) => row.value);
         const pick = (key) => matches.reduce((total, match) => total + match[key], 0);
         return {
             ...school,
