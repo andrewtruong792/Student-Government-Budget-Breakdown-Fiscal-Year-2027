@@ -1,58 +1,6 @@
-.revenue-card {
-    padding: 0;
-    overflow: clip;
-}
-.revenue-toolbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 16px 28px;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
-    color: var(--text-muted);
-}
-.revenue-filters .pill--quiet {
-    background: var(--muted);
-}
-
-.revenue-body {
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-}
-.revenue-chart-area {
-    border-right: 1px solid var(--border);
-}
-.revenue-chart-area .donut {
-    position: sticky;
-    top: 112px;
-    align-self: start;
-    margin: 0 auto;
-}
-
-.revenue-list li {
-    padding: 16px 28px;
-    cursor: pointer;
-}
-.revenue-list li.is-active {
-    background: var(--muted);
-}
-.revenue-list .legend-row {
-    font-size: 14.4px;
-}
 .revenue-row__pct {
     width: 44px;
     text-align: right;
     font-size: 12px;
     color: var(--text-muted);
-}
-
-@media (max-width: 800px) {
-    .revenue-body { grid-template-columns: minmax(0, 1fr); }
-    .revenue-chart-area { border-right: 0; border-bottom: 1px solid var(--border); }
-}
-
-@media (max-width: 480px) {
-    .revenue-list li { padding: 16px 20px; }
 }
