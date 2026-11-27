@@ -1,10 +1,10 @@
 // sections.js
 export const sections = [
     { id: "about", label: "About" },
-    { id: "overview", label: "Overview" },
-    { id: "revenue", label: "Revenue" },
-    { id: "expenses", label: "Expenses" },
-    { id: "sg", label: "Student Government" },
-    { id: "trends", label: "Trends" },
     { id: "events", label: "Events" },
+    { id: "overview", label: "Overview" },
+    { id: "schools", label: "Schools" },
+    { id: "auxiliary", label: "Auxiliary Services" },
+    { id: "tuition", label: "Student Tuition / Fees" },
+    { id: "trends", label: "Budget Over Time" },
 ];

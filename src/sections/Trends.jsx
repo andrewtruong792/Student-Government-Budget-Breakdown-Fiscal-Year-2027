@@ -43,8 +43,8 @@ export default function Trends() {
         <Section
             id="trends"
             tone="muted"
-            number="06"
-            label="Budget trends"
+            number="07"
+            label="Budget over time"
             title="How the budget moves over time."
             lead="Revenue and spending have tracked each other closely. Switch the series to isolate one side of the ledger."
             aside={<PillToggle className="pill-toggle trends-toggle" options={series} value={view} onChange={setView} />}

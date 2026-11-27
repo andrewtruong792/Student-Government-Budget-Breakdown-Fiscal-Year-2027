@@ -24,12 +24,12 @@ function App() {
       <main>
         <Hero />
         <About />
+        <Events />
         <Overview />
         <Revenue />
         <Expenses />
         <StudentGovernment />
         <Trends />
-        <Events />
       </main>
       <Footer />
     </YearProvider>

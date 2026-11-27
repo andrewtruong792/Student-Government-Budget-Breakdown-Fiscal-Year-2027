@@ -19,7 +19,7 @@ export default function StudentGovernment() {
     return (
         <Section
             id="sg"
-            number="05"
+            number="06"
             label="Student Government"
             title="Where your student fees go."
             lead="Budget Breakdown is run out of the Student Government office. This is the slice of student money our team allocates directly, split by what it funds."

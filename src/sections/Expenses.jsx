@@ -57,7 +57,7 @@ export default function Expenses() {
         <Section
             id="expenses"
             tone="dark"
-            number="04"
+            number="05"
             label="Expenses"
             title="Where the money actually goes."
             lead="Instruction and research take the largest share. Select a category to see its size and its share of the whole budget."
