@@ -69,7 +69,6 @@ export default function Schools() {
     return (
         <Section
             id="schools"
-            number="06"
             label="Schools"
             title="Spending by school."
         >

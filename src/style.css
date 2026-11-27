@@ -45,7 +45,10 @@ a { color: inherit; }
     text-transform: uppercase;
 }
 
+main { counter-reset: section; }
+
 .section {
+    counter-increment: section;
     padding: 112px var(--gutter);
     scroll-margin-top: var(--header-h);
 }
@@ -74,6 +77,7 @@ a { color: inherit; }
     margin: 0 0 16px;
 }
 .section__label span { margin-right: 56px; }
+.section__label span::before { content: counter(section, decimal-leading-zero); }
 .section--dark .section__label { color: var(--aqua); }
 .section__title {
     font-size: 44px;

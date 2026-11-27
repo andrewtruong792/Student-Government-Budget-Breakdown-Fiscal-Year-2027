@@ -37,7 +37,6 @@ export default function Revenue() {
         <Section
             id="revenue"
             tone="muted"
-            number="04"
             label="Revenue"
             title="Where the money comes from."
             lead="Tuition and state support still carry most of the budget. Tap a source to see how much it contributes."

@@ -30,7 +30,6 @@ export default function Overview() {
     return (
         <Section
             id="overview"
-            number="03"
             label="Report overview"
             title="The whole budget, on one page."
             lead={`UT Dallas brings in ${money(budget.operating_revenues.total)} in operating revenue and spends ${money(spending)} on operations. State appropriations, investment income and reserves cover the gap. This report follows the money from where it comes in to where it goes out.`}

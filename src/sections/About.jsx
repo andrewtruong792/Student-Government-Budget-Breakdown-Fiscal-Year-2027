@@ -23,7 +23,6 @@ export default function About() {
     return (
         <Section
             id="about"
-            number="01"
             label="About us"
             title="A student team, reading the ledger out loud."
             lead="The Budget Breakdown Taskforce is a Student Government project that turns the university's financial data into clear visuals, so students can see where their tuition and fees go."
