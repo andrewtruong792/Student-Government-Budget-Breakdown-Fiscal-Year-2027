@@ -37,19 +37,18 @@ export default function Revenue() {
         <Section
             id="revenue"
             tone="muted"
-            number="03"
             label="Revenue"
             title="Where the money comes from."
             lead="Tuition and state support still carry most of the budget. Tap a source to see how much it contributes."
         >
-            <div className="card revenue-card">
-                <div className="revenue-toolbar">
-                    <PillToggle className="pill-toggle revenue-filters" options={filters} value={filter} onChange={changeFilter} />
+            <div className="card donut-card">
+                <div className="donut-toolbar">
+                    <PillToggle className="pill-toggle" options={filters} value={filter} onChange={changeFilter} />
                     <span><CountUp value={total} /> total</span>
                 </div>
 
-                <div className="revenue-body">
-                    <div className="donut-area revenue-chart-area">
+                <div className="donut-body">
+                    <div className="donut-area">
                         <Donut
                             rows={rows}
                             active={rows.indexOf(activeRow)}
@@ -59,7 +58,7 @@ export default function Revenue() {
                             caption={`${percent(activeRow.value, total)} of total`}
                         />
                     </div>
-                    <ul className="legend-list revenue-list">
+                    <ul className="legend-list donut-list">
                         {rows.map((row, i) => {
                             const color = colorAt(i);
                             const share = percent(row.value, total);

@@ -71,3 +71,38 @@ export function expenseRows(budget) {
         .filter((row) => row.value > 0)
         .sort((a, b) => b.value - a.value);
 }
+
+export const schools = [
+    { id: "jsom", short: "JSOM", name: "School of Management" },
+    { id: "ecs", short: "ECS", name: "School of Engineering and Computer Science" },
+    { id: "nsm", short: "NSM", name: "School of Natural Sciences and Mathematics" },
+    { id: "is", short: "IS", name: "School of Interdisciplinary Studies" },
+    { id: "bbs", short: "BBS", name: "School of Behavioral and Brain Sciences" },
+    { id: "epps", short: "EPPS", name: "School of Economic, Political and Policy Sciences" },
+    {
+        id: "aht",
+        short: "AHT",
+        name: "School of Arts, Humanities, and Technology",
+        formerNames: [
+            "School of Arts and Humanities",
+            "School of Arts, Technology, Emerging Communication",
+            "School of Arts, Technology, and Emerging Communication",
+        ],
+    },
+];
+
+export function schoolRows(budget) {
+    const { rows } = budget.salaries_doe_and_instructional_admin;
+    return schools.map((school) => {
+        const names = [school.name, ...(school.formerNames ?? [])];
+        const matches = rows.filter((row) => names.includes(row.label)).map((row) => row.value);
+        const pick = (key) => matches.reduce((total, match) => total + match[key], 0);
+        return {
+            ...school,
+            value: pick("total"),
+            faculty: pick("faculty_salaries"),
+            operating: pick("departmental_operating_expenses"),
+            admin: pick("instructional_administration"),
+        };
+    });
+}

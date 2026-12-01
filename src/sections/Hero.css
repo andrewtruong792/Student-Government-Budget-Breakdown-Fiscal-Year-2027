@@ -33,24 +33,17 @@
 .hero__badge {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 30px;
+    gap: 12px;
     font-size: 0.68rem;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.18em;
     color: var(--yellow);
-    background: color-mix(in srgb, var(--text) 40%, transparent);
-    backdrop-filter: blur(4px);
-    border: 1px solid color-mix(in srgb, var(--yellow) 40%, transparent);
-    border-radius: var(--radius-pill);
-    padding: 6px 16px;
     margin: 0 0 28px;
     text-wrap: balance;
 }
 .hero__badge::before {
     content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
+    width: 32px;
+    height: 1px;
     background: var(--yellow);
 }
 .hero h1 {
@@ -74,6 +67,7 @@
 .hero__buttons .pill {
     padding: 14px 24px;
     font-size: 0.9rem;
+    border-radius: 8px;
 }
 .hero__stats {
     display: grid;

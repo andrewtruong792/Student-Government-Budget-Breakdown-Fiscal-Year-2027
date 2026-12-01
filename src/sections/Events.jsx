@@ -7,7 +7,6 @@ export default function Events() {
     return (
         <Section
             id="events"
-            number="07"
             label="Upcoming events"
             title="What's coming up next."
             lead="Every flyer we post on Instagram lands here. Tap a flyer to open the original post."
