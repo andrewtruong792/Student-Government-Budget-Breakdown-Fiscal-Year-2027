@@ -202,3 +202,16 @@ a { color: inherit; }
     .section__head { flex-direction: column; align-items: flex-start; }
     .section__title { font-size: 32px; }
 }
+
+.reveal {
+    opacity: 0;
+    transform: translateX(42px);
+    transition:
+        opacity 500ms ease,
+        transform 500ms ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
