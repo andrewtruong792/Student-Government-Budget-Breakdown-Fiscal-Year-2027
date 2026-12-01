@@ -7,7 +7,7 @@ import CountUp from "../components/CountUp";
 import Icon from "../components/Icon";
 import { useYear } from "../context/YearContext";
 import enrollment from "../data/enrollment.json";
-import { fiscalYear, fy, totalRevenue } from "../utils/budget";
+import { fiscalYear, fy, previousYear, totalRevenue } from "../utils/budget";
 
 const enrolledYears = Object.keys(enrollment).filter((y) => enrollment[y].fall);
 const latestEnrolled = enrolledYears[enrolledYears.length - 1];
@@ -18,11 +18,12 @@ function count(value) {
 
 export default function Hero() {
     const { year, budget } = useYear();
-    const students = (enrollment[year] ?? enrollment[latestEnrolled]).fall.total.total;
+    const enrollmentYear = enrollment[year]?.fall ? year : latestEnrolled;
+    const students = enrollment[enrollmentYear].fall.total.total;
     const stats = [
         { label: "Total revenue", value: <CountUp value={totalRevenue(budget)} /> },
         { label: "Total spending", value: <CountUp value={budget.operating_expenses.total} /> },
-        { label: "Students served", value: <CountUp value={students} format={count} /> },
+        { label: `Fall ${previousYear(enrollmentYear)} enrollment`, value: <CountUp value={students} format={count} /> },
         { label: "Report updated", value: "Jan 2026" },
     ];
 
