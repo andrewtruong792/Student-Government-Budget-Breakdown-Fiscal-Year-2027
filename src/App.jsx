@@ -9,6 +9,7 @@ import Overview from "./sections/Overview";
 import Revenue from "./sections/Revenue";
 import Expenses from "./sections/Expenses";
 import Schools from "./sections/Schools";
+import { Auxiliary, Tuition } from "./sections/BudgetDetails";
 import StudentGovernment from "./sections/StudentGovernment";
 import Trends from "./sections/Trends";
 import Events from "./sections/Events";
@@ -30,6 +31,8 @@ function App() {
         <Revenue />
         <Expenses />
         <Schools />
+        <Auxiliary />
+        <Tuition />
         <StudentGovernment />
         <Trends />
       </main>
