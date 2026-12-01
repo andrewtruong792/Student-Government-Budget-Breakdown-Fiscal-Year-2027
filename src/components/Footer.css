@@ -53,4 +53,7 @@
 
 @media (max-width: 800px) {
     .footer-grid { grid-template-columns: 1fr; }
+    .footer-grid a { padding: 12px 0; margin-bottom: 0; }
+    .footer-grid .footer-heading,
+    .footer-bottom { font-size: 12px; }
 }

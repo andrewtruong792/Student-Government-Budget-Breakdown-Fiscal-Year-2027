@@ -26,6 +26,7 @@ body {
     font-family: var(--font-body);
     color: var(--text);
     background: var(--page);
+    overflow-x: clip;
 }
 
 h1, h2, h3 {
@@ -201,6 +202,8 @@ a { color: inherit; }
     .section { padding: 80px var(--gutter); }
     .section__head { flex-direction: column; align-items: flex-start; }
     .section__title { font-size: 32px; }
+    .eyebrow,
+    .section__label { font-size: 12px; }
 }
 
 .reveal {

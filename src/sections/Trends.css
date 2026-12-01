@@ -87,4 +87,5 @@
     .trends-table td:first-child { padding-left: 12px; }
     .trends-table th:last-child,
     .trends-table td:last-child { padding-right: 12px; }
+    .trends-table th { font-size: 12px; }
 }
