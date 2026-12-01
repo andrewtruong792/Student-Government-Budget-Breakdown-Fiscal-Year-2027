@@ -32,7 +32,7 @@ export default function Overview() {
             id="overview"
             label="Report overview"
             title="The whole budget, on one page."
-            lead={`UT Dallas brings in ${money(budget.operating_revenues.total)} in operating revenue and spends ${money(spending)} on operations. State appropriations, investment income and reserves cover the gap. This report follows the money from where it comes in to where it goes out.`}
+            lead={`UT Dallas brings in ${money(budget.operating_revenues.total)} in operating revenue and spends ${money(spending)} on operations. State appropriations and investment income also help fund operations. This report follows the money from where it comes in to where it goes out.`}
         >
             <div className="overview-stats">
                 {stats.map((s) => (

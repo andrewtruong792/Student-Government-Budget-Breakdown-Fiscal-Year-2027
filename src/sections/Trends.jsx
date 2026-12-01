@@ -16,14 +16,20 @@ const series = [
 
 const data = [...years].reverse().map((y) => {
     const budget = getBudget(y);
-    return { year: `FY ${y}`, Revenue: totalRevenue(budget), Spending: budget.operating_expenses.total };
+    const spending = budget.operating_expenses.total;
+    return {
+        year: `FY ${y}`,
+        Revenue: totalRevenue(budget),
+        Spending: spending,
+        balance: budget.operating_revenues.total + budget.budgeted_nonoperating_revenues.total - spending,
+    };
 });
 
 const first = data[0];
 const last = data[data.length - 1];
 const stats = [
     { value: signedPercent(percentChange(first.Revenue, last.Revenue)), label: `Revenue since ${first.year}` },
-    { value: money(last.Revenue - last.Spending), label: `Margin in ${last.year}` },
+    { value: money(last.balance), label: `${last.year} balance after nonoperating items` },
     { value: percent(last.Spending, last.Revenue), label: "Of revenue spent", tone: "card--yellow" },
 ];
 
@@ -45,7 +51,7 @@ export default function Trends() {
             tone="muted"
             label="Budget over time"
             title="How the budget moves over time."
-            lead="Revenue and spending have tracked each other closely. Switch the series to isolate one side of the ledger."
+            lead="The bars compare revenue sources with operating expenses. The balance also accounts for nonoperating outflows, including debt service and transfers."
             aside={<PillToggle className="pill-toggle trends-toggle" options={series} value={view} onChange={setView} />}
         >
             <div className="card trends-chart">
