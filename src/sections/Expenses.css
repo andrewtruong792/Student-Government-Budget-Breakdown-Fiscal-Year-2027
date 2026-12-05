@@ -87,4 +87,7 @@
 
 @media (max-width: 800px) {
     .expenses-chart { height: 480px; padding: 12px; }
+    .expenses-tag,
+    .expenses-share .eyebrow,
+    .expenses-foot { font-size: 12px; }
 }

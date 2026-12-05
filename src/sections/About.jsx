@@ -2,6 +2,7 @@
 import "./About.css";
 import Section from "../components/Section";
 import Icon from "../components/Icon";
+import useReveal from "../utils/useReveal";
 
 const values = [
     { icon: "usersRound", title: "Student-run", body: "Written and reviewed by students, not staff." },
