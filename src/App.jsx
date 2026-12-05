@@ -1,6 +1,7 @@
 // App.jsx
 import { useEffect } from "react";
 import { YearProvider } from "./context/YearContext";
+import BudgetQuiz from "./components/BudgetQuiz";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Hero from "./sections/Hero";
@@ -37,6 +38,7 @@ function App() {
         <Trends />
       </main>
       <Footer />
+      <BudgetQuiz />
     </YearProvider>
   );
 }
