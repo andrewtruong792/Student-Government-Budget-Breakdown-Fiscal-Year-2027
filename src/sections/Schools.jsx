@@ -1,6 +1,6 @@
 // Schools.jsx
 import "./Schools.css";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Section from "../components/Section";
 import CountUp from "../components/CountUp";
 import PillToggle from "../components/PillToggle";
@@ -17,18 +17,18 @@ const parts = [
 
 const tabs = [{ id: "overall", label: "Overall" }, ...schools.map((school) => ({ id: school.id, label: school.short }))];
 
-function SchoolView({ school, total, year }) {
+function SchoolView({ school, total, year, headingRef }) {
     return (
         <div className="school-view">
             <div className="school-view__head">
                 <div>
                     <span className="eyebrow school-view__tag">{school.short}</span>
-                    <h3>{school.name}</h3>
+                    <h3 ref={headingRef} tabIndex={-1}>{school.name}</h3>
                 </div>
                 <div className="school-view__total">
                     <strong><CountUp value={school.value} /></strong>
                     <span>
-                        {percent(school.value, total)} of school spending
+                        {total > 0 ? percent(school.value, total) : "0.0%"} of the listed instructional budget
                         {school.change !== null && ` · ${signedPercent(school.change)} from ${fy(previousYear(year))}`}
                     </span>
                 </div>
@@ -56,6 +56,19 @@ function SchoolView({ school, total, year }) {
 export default function Schools() {
     const { year, budget } = useYear();
     const [tab, setTab] = useState("overall");
+    const focusSchoolHeading = useRef(false);
+
+    function openFromRanking(id) {
+        focusSchoolHeading.current = true;
+        setTab(id);
+    }
+
+    function focusHeading(node) {
+        if (node && focusSchoolHeading.current) {
+            focusSchoolHeading.current = false;
+            node.focus({ preventScroll: true });
+        }
+    }
 
     const lastYear = previousYear(year);
     const previous = years.includes(lastYear) ? schoolRows(getBudget(lastYear)) : null;
@@ -70,7 +83,8 @@ export default function Schools() {
         <Section
             id="schools"
             label="Schools"
-            title="Spending by school."
+            title="Instructional budget by school."
+            lead="Includes faculty salaries, department operating costs, and instructional administration. It does not include every expense at each school."
         >
             <div className="card donut-card">
                 <div className="donut-toolbar">
@@ -78,8 +92,8 @@ export default function Schools() {
                     <span><CountUp value={total} /> across schools</span>
                 </div>
                 {school
-                    ? <SchoolView school={school} total={total} year={year} />
-                    : <SchoolsOverall rows={rows} total={total} year={year} onOpen={setTab} />}
+                    ? <SchoolView school={school} total={total} year={year} headingRef={focusHeading} />
+                    : <SchoolsOverall rows={rows} total={total} year={year} onOpen={openFromRanking} />}
             </div>
         </Section>
     );
