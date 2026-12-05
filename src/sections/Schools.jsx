@@ -4,20 +4,18 @@ import { useRef, useState } from "react";
 import Section from "../components/Section";
 import CountUp from "../components/CountUp";
 import PillToggle from "../components/PillToggle";
+import SchoolFinding from "../components/SchoolFinding";
 import SchoolsOverall from "../components/SchoolsOverall";
 import Track from "../components/Track";
 import { getBudget, useYear, years } from "../context/YearContext";
-import { fy, percent, percentChange, previousYear, schoolRows, schools, signedPercent, sum } from "../utils/budget";
-
-const parts = [
-    { key: "faculty", label: "Faculty salaries" },
-    { key: "operating", label: "Department operating costs" },
-    { key: "admin", label: "Instructional administration" },
-];
+import { fy, percent, percentChange, previousYear, schoolBudgetParts, schoolRows, schools, signedPercent, sum } from "../utils/budget";
+import { getSchoolFinding } from "../utils/schoolFindings";
 
 const tabs = [{ id: "overall", label: "Overall" }, ...schools.map((school) => ({ id: school.id, label: school.short }))];
 
 function SchoolView({ school, total, year, headingRef }) {
+    const finding = getSchoolFinding(year, school.id, years, getBudget);
+
     return (
         <div className="school-view">
             <div className="school-view__head">
@@ -34,8 +32,10 @@ function SchoolView({ school, total, year, headingRef }) {
                 </div>
             </div>
 
+            {finding && <SchoolFinding key={`${year}-${school.id}`} finding={finding} />}
+
             <div className="school-view__parts">
-                {parts.map((part) => {
+                {schoolBudgetParts.map((part) => {
                     const share = percent(school[part.key], school.value);
                     return (
                         <div key={part.key} className="school-view__part">

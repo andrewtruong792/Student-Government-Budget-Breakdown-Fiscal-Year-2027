@@ -72,6 +72,12 @@ export function expenseRows(budget) {
         .sort((a, b) => b.value - a.value);
 }
 
+export const schoolBudgetParts = [
+    { key: "faculty", label: "Faculty salaries" },
+    { key: "operating", label: "Department operating costs" },
+    { key: "admin", label: "Instructional administration" },
+];
+
 export const schools = [
     { id: "jsom", short: "JSOM", name: "School of Management" },
     { id: "ecs", short: "ECS", name: "School of Engineering and Computer Science" },
