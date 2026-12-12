@@ -25,7 +25,7 @@ export default function About() {
         <Section
             id="about"
             label="About us"
-            title="A student team, reading the ledger out loud."
+            title="Students, for students."
             lead="The Budget Breakdown Taskforce is a Student Government project that turns the university's financial data into clear visuals, so students can see where their tuition and fees go."
         >
             <div className="about-values card card--dark">

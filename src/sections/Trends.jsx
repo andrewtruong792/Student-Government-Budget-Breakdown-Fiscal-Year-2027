@@ -50,7 +50,7 @@ export default function Trends() {
             id="trends"
             tone="muted"
             label="Budget over time"
-            title="How the budget moves over time."
+            title="Year by year."
             lead="The bars compare revenue sources with operating expenses. The balance also accounts for nonoperating outflows, including debt service and transfers."
             aside={<PillToggle className="pill-toggle trends-toggle" options={series} value={view} onChange={setView} />}
         >

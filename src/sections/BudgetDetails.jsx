@@ -42,7 +42,7 @@ export function Auxiliary() {
     const expenses = budget.auxiliary_expenses;
     const summary = budget.operating_expenses.rows.find((row) => row.label === "Auxiliary Enterprises");
     return (
-        <Section id="auxiliary" label="Auxiliary services" title="What campus services cost."
+        <Section id="auxiliary" label="Auxiliary services" title="Keeping campus running."
             lead="Auxiliary services include housing, parking and recreation.">
             {expenses ? (
                 <Breakdown
@@ -65,7 +65,7 @@ export function Tuition() {
     const { year, budget } = useYear();
     const fees = budget.budgeted_tuition_and_student_fees;
     return (
-        <Section id="tuition" label="Student tuition / fees" title="Tuition and fees across campus."
+        <Section id="tuition" label="Student tuition / fees" title="What students pay."
             lead="These figures show the university's budgeted tuition and fee revenue before discounts and allowances.">
             <Breakdown
                 caption={`${fy(year)} gross tuition and student fees`}

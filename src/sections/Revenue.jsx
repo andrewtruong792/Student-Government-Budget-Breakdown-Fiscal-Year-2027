@@ -38,7 +38,7 @@ export default function Revenue() {
             id="revenue"
             tone="muted"
             label="Revenue"
-            title="Where the money comes from."
+            title="Money in."
             lead="Tuition and state support still carry most of the budget. Tap a source to see how much it contributes."
         >
             <div className="card donut-card">

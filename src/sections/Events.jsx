@@ -8,7 +8,7 @@ export default function Events() {
         <Section
             id="events"
             label="Upcoming events"
-            title="What's coming up next."
+            title="Catch us on campus."
             aside={<a className="pill events-pill" href="https://instagram.com/utdsg">@utdsg</a>}
         >
             <div className="card events-empty">

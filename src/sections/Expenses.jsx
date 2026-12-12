@@ -58,7 +58,7 @@ export default function Expenses() {
             id="expenses"
             tone="dark"
             label="Expenses"
-            title="Where the money actually goes."
+            title="Money out."
             lead="Instruction and research take the largest share. Select a category to see its size and its share of the whole budget."
         >
             <div className="expenses-grid">

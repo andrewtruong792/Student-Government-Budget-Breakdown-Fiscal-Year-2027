@@ -39,7 +39,7 @@ export default function Hero() {
             />
             <div className="section__inner hero__inner">
                 <p className="eyebrow hero__badge">Fiscal year {fiscalYear(year)} · Student Government</p>
-                <h1>Where every<br />dollar goes.</h1>
+                <h1>Budget Breakdown</h1>
                 <p className="hero__lead">
                     A plain-language breakdown of UT Dallas's {fy(year)} budget, built by Student Government.
                 </p>
